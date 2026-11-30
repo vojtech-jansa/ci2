@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChEMBL SMILES search</title>
+  <style>
+    body { font: 1rem/1.5 system-ui, sans-serif; max-width: 45rem; margin: 2rem auto; padding: 0 1rem; color: #172238; }
+    form { display: flex; flex-wrap: wrap; gap: .7rem; align-items: end; }
+    label { display: block; width: 100%; font-weight: 600; }
+    input { flex: 1 1 20rem; min-width: 0; padding: .65rem; font: inherit; }
+    button { padding: .7rem 1rem; font: inherit; cursor: pointer; }
+    .error { color: #a21c1c; }
+    dl { display: grid; grid-template-columns: minmax(9rem, 1fr) 2fr; gap: .5rem; }
+    dt { font-weight: 600; }
+    dd { margin: 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Search ChEMBL by SMILES</h1>
+    <form method="post">
+      <label for="smiles">Chemical structure (SMILES)</label>
+      <input id="smiles" name="smiles" value="{{ smiles }}" placeholder="O=C(O)c1ccccc1" maxlength="500" required>
+      <button type="submit">Search</button>
+    </form>
+    {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+    {% if compound %}
+    <section aria-labelledby="result-heading">
+      <h2 id="result-heading">{{ compound.name }}</h2>
+      <dl>
+        <dt>ChEMBL ID</dt><dd><a href="{{ compound.url }}">{{ compound.chembl_id }}</a></dd>
+        <dt>Molecule type</dt><dd>{{ compound.type or "Not available" }}</dd>
+        <dt>Molecular formula</dt><dd>{{ compound.formula or "Not available" }}</dd>
+        <dt>Molecular weight</dt><dd>{{ compound.weight or "Not available" }}{% if compound.weight %} g/mol{% endif %}</dd>
+        <dt>Canonical SMILES</dt><dd>{{ compound.smiles or "Not available" }}</dd>
+        <dt>Standard InChIKey</dt><dd>{{ compound.inchi_key or "Not available" }}</dd>
+      </dl>
+    </section>
+    {% endif %}
+  </main>
+</body>
+</html>
