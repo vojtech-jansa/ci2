@@ -1,0 +1,15 @@
+{% extends "molecules/base.html" %}
+{% block title %}POV-Ray · Chemistry site{% endblock %}
+{% block content %}
+  <h2>Generate a 3D molecule image</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Render molecule</button>
+  </form>
+  {% if message %}<p class="message" role="alert">{{ message }}</p>{% endif %}
+  {% if image_url %}
+    <h3>3D image</h3>
+    <img src="{{ image_url }}" alt="3D rendering of {{ form.cleaned_data.smiles }}" width="600" height="600">
+  {% endif %}
+{% endblock %}
