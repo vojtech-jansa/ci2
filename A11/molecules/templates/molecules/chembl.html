@@ -1,0 +1,24 @@
+{% extends "molecules/base.html" %}
+{% block title %}ChEMBL · Chemistry site{% endblock %}
+{% block content %}
+  <h2>ChEMBL compound search</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Search ChEMBL</button>
+  </form>
+  {% if message %}<p class="message" role="alert">{{ message }}</p>{% endif %}
+  {% if compound %}
+    <section aria-labelledby="result-heading">
+      <h3 id="result-heading">{{ compound.name }}</h3>
+      <dl>
+        <dt>ChEMBL ID</dt><dd><a href="{{ compound.url }}">{{ compound.chembl_id }}</a></dd>
+        <dt>Molecule type</dt><dd>{{ compound.type|default:"Not available" }}</dd>
+        <dt>Molecular formula</dt><dd>{{ compound.formula|default:"Not available" }}</dd>
+        <dt>Molecular weight</dt><dd>{{ compound.weight|default:"Not available" }}{% if compound.weight %} g/mol{% endif %}</dd>
+        <dt>Canonical SMILES</dt><dd>{{ compound.smiles|default:"Not available" }}</dd>
+        <dt>Standard InChIKey</dt><dd>{{ compound.inchi_key|default:"Not available" }}</dd>
+      </dl>
+    </section>
+  {% endif %}
+{% endblock %}
