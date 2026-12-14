@@ -1,0 +1,10 @@
+{% extends "molecules/base.html" %}
+{% block title %}Home · Chemistry site{% endblock %}
+{% block content %}
+  <h2>Welcome</h2>
+  <p>Explore molecules by entering a SMILES structure.</p>
+  <ul>
+    <li><a href="{% url 'chembl' %}">ChEMBL search</a> – find compound information. Your searches are saved with their receipt time.</li>
+    <li><a href="{% url 'povray' %}">POV-Ray image</a> – generate a 3D image of a molecule.</li>
+  </ul>
+{% endblock %}
