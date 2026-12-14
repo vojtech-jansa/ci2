@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+db.sqlite3-*
+molecules/static/molecules/generated/*.png
+molecules/static/molecules/generated/render-*/
